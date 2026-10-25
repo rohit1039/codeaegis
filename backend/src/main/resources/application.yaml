@@ -1,3 +1,50 @@
 spring:
   application:
     name: codeaegis-app
+
+  datasource:
+    url: ${DB_DATASOURCE_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: ${OPENAI_MODEL}
+
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: ${GITHUB_CLIENT_ID}
+            client-secret: ${GITHUB_CLIENT_SECRET}
+            authorization-grant-type: authorization_code
+            scope:
+              - read:user
+              - user:email
+              - repo
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            client-name: GitHub
+        provider:
+          github:
+            user-name-attribute: id
+
+codeaegis:
+  github:
+    login-url: /oauth2/authorization/github
+  ui-endpoint: ${CLIENT_UI_ENDPOINT_URL}
