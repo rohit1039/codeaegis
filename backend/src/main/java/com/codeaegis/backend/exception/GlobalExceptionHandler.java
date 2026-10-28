@@ -39,8 +39,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return new ResponseEntity<>(message, status);
     }
 
-    @ExceptionHandler(UnauthorizedException.class)
-    ResponseEntity<Map<String, Object>> handleUnauthorized(UnauthorizedException ex) {
+    @ExceptionHandler(UnAuthorizedException.class)
+    ResponseEntity<Map<String, Object>> handleUnauthorized(UnAuthorizedException ex) {
         return error(HttpStatus.UNAUTHORIZED, ex.getMessage());
     }
 
