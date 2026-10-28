@@ -29,8 +29,7 @@ public class GitHubRepositoryServiceImpl implements GitHubRepositoryService {
         User user = userService.findByUserId(userId);
         String token = userService.decryptAccessToken(user);
 
-        List<Map<String, Object>> remoteRepos =
-                gitHubClient.listUserRepos(token);
+        List<Map<String, Object>> remoteRepos = gitHubClient.listUserRepos(token);
 
         if (remoteRepos == null) {
             throw new RuntimeException("Unable to fetch repositories from GitHub");
@@ -90,8 +89,7 @@ public class GitHubRepositoryServiceImpl implements GitHubRepositoryService {
 
             saved.add(gitHubRepository.save(repo));
         }
-        List<Repository> storedRepos =
-                gitHubRepository.findByUserId(userId);
+        List<Repository> storedRepos = gitHubRepository.findByUserId(userId);
 
         List<Repository> staleRepos = storedRepos.stream()
                                                  .filter(repo -> !remoteRepoIds.contains(repo.getGitHubRepoId()))
@@ -109,11 +107,10 @@ public class GitHubRepositoryServiceImpl implements GitHubRepositoryService {
     @Transactional(readOnly = true)
     public List<RepositoryDTO> listStored(UUID userId) {
 
-        return gitHubRepository
-                .findByUserIdOrderByFullNameAsc(userId)
-                .stream()
-                .map(this::toResponse)
-                .toList();
+        return gitHubRepository.findByUserIdOrderByFullNameAsc(userId)
+                               .stream()
+                               .map(this::toResponse)
+                               .toList();
     }
 
     @Override
@@ -124,6 +121,7 @@ public class GitHubRepositoryServiceImpl implements GitHubRepositoryService {
     }
 
     private Repository requireOwned(UUID repoId, UUID userId) {
+
         return this.gitHubRepository.findByIdAndUserId(repoId, userId)
                                     .orElseThrow(() -> new NotFoundException(
                                             "Repository not found with id: " + repoId));
