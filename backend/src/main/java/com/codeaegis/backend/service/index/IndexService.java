@@ -4,7 +4,6 @@ import com.codeaegis.backend.entity.IndexStatus;
 import com.codeaegis.backend.entity.Repository;
 
 import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
 
 public interface IndexService {
 

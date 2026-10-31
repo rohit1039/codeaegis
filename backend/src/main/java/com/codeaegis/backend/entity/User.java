@@ -49,8 +49,7 @@ public class User {
 
     @PrePersist
     protected void onCreate() {
-        if (createdAt == null)
-        {
+        if (createdAt == null) {
             createdAt = Instant.now();
         }
     }

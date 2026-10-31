@@ -3,8 +3,8 @@ package com.codeaegis.backend.controller;
 import com.codeaegis.backend.dto.RepositoryDTO;
 import com.codeaegis.backend.entity.Repository;
 import com.codeaegis.backend.entity.User;
-import com.codeaegis.backend.service.github.GitHubRepositoryService;
 import com.codeaegis.backend.service.index.IndexService;
+import com.codeaegis.backend.service.repository.RepositoryService;
 import com.codeaegis.backend.service.user.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -23,7 +23,7 @@ import static java.util.Objects.isNull;
 @RequiredArgsConstructor
 public class RepositoryController {
 
-    private final GitHubRepositoryService gitHubRepoService;
+    private final RepositoryService repositoryService;
     private final UserService userService;
     private final IndexService indexService;
 
@@ -37,9 +37,9 @@ public class RepositoryController {
         }
 
         if (refresh) {
-            return new ResponseEntity<>(gitHubRepoService.syncAndListRepos(user.getUid()), HttpStatus.OK);
+            return new ResponseEntity<>(repositoryService.syncAndListRepos(user.getUid()), HttpStatus.OK);
         }
-        return new ResponseEntity<>(gitHubRepoService.listStored(user.getUid()), HttpStatus.OK);
+        return new ResponseEntity<>(repositoryService.listStored(user.getUid()), HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
@@ -50,7 +50,7 @@ public class RepositoryController {
         if (isNull(user)) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
-        return new ResponseEntity<>(gitHubRepoService.findById(id, user.getUid()), HttpStatus.OK);
+        return new ResponseEntity<>(repositoryService.findById(id, user.getUid()), HttpStatus.OK);
     }
 
     @PostMapping("/{id}/index")
@@ -65,6 +65,6 @@ public class RepositoryController {
 
         indexService.indexAsync(id, user.getUid());
 
-        return ResponseEntity.status(HttpStatus.ACCEPTED).body(gitHubRepoService.toResponse(repo));
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(repositoryService.toResponse(repo));
     }
 }

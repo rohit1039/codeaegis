@@ -1,11 +1,11 @@
-
-package com.codeaegis.backend.service.github;
+package com.codeaegis.backend.service.repository;
 
 import com.codeaegis.backend.dto.RepositoryDTO;
 import com.codeaegis.backend.entity.Repository;
 import com.codeaegis.backend.entity.User;
 import com.codeaegis.backend.exception.NotFoundException;
 import com.codeaegis.backend.repository.GitHubRepository;
+import com.codeaegis.backend.service.github.GitHubClient;
 import com.codeaegis.backend.service.user.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -16,11 +16,22 @@ import java.util.*;
 
 @Service
 @RequiredArgsConstructor
-public class GitHubRepositoryServiceImpl implements GitHubRepositoryService {
+public class RepositoryServiceImpl implements RepositoryService {
 
     private final GitHubRepository gitHubRepository;
     private final UserService userService;
     private final GitHubClient gitHubClient;
+
+    private static Long toLong(Object value) {
+
+        if (value == null) {
+            throw new NotFoundException("GitHub repository Id is missing");
+        }
+        if (value instanceof Number number) {
+            return number.longValue();
+        }
+        return Long.parseLong(String.valueOf(value));
+    }
 
     @Override
     @Transactional
@@ -120,7 +131,9 @@ public class GitHubRepositoryServiceImpl implements GitHubRepositoryService {
         return this.toResponse(this.requireOwned(repoId, userId));
     }
 
-    private Repository requireOwned(UUID repoId, UUID userId) {
+    @Override
+    @Transactional(readOnly = true)
+    public Repository requireOwned(UUID repoId, UUID userId) {
 
         return this.gitHubRepository.findByIdAndUserId(repoId, userId)
                                     .orElseThrow(() -> new NotFoundException(
@@ -135,16 +148,5 @@ public class GitHubRepositoryServiceImpl implements GitHubRepositoryService {
                                  repo.getHtmlUrl(), repo.getDescription(), repo.getIndexStatus(), repo.getIndexedAt(),
                                  repo.getChunkCount(), repo.getFilesTotal(), repo.getFilesProcessed(),
                                  repo.getErrorMessage());
-    }
-
-    private static Long toLong(Object value) {
-
-        if (value == null) {
-            throw new NotFoundException("GitHub repository Id is missing");
-        }
-        if (value instanceof Number number) {
-            return number.longValue();
-        }
-        return Long.parseLong(String.valueOf(value));
     }
 }

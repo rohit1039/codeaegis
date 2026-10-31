@@ -6,11 +6,11 @@ import com.codeaegis.backend.exception.BadRequestException;
 import com.codeaegis.backend.exception.NotFoundException;
 import com.codeaegis.backend.repository.GitHubRepository;
 import com.codeaegis.backend.service.github.GitHubClient;
+import com.codeaegis.backend.service.rag.RAGSettings;
+import com.codeaegis.backend.service.repository.RepositoryChunker;
 import com.codeaegis.backend.service.user.UserService;
-import com.codeaegis.backend.util.RepoFileFilter;
+import com.codeaegis.backend.util.filter.RepositoryFileFilter;
 import com.codeaegis.backend.util.github.GitHubRateLimiter;
-import com.codeaegis.backend.util.rag.RAGSettings;
-import com.codeaegis.backend.util.rag.RepositoryChunker;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -38,7 +38,7 @@ public class IndexServiceImpl implements IndexService {
     private final GitHubRepository gitHubRepository;
     private final UserService userService;
     private final GitHubClient gitHubClient;
-    private final RepoFileFilter repoFileFilter;
+    private final RepositoryFileFilter repositoryFileFilter;
     private final RepositoryChunker repoChunker;
     private final GitHubRateLimiter rateLimiter;
     private final VectorStore vectorStore;
@@ -133,7 +133,7 @@ public class IndexServiceImpl implements IndexService {
                       .filter(entry -> {
                           String path = String.valueOf(entry.get("path"));
                           long size = entry.get("size") instanceof Number n ? n.longValue() : 0L;
-                          return repoFileFilter.isEligible(path, size, maxFileBytes);
+                          return repositoryFileFilter.isEligible(path, size, maxFileBytes);
                       })
                       .map(entry -> String.valueOf(entry.get("path")))
                       .toList();
