@@ -7,6 +7,8 @@ import com.codeaegis.backend.entity.ChatRole;
 import com.codeaegis.backend.repository.ChatMessageRepository;
 import com.codeaegis.backend.service.rag.RAGSettings;
 import com.codeaegis.backend.util.mapper.CitationMapper;
+import java.util.List;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
@@ -14,9 +16,6 @@ import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
-
-import java.util.List;
-import java.util.UUID;
 
 /**
  * Generation step: call OpenAI via Spring AI and stream tokens to the browser over SSE.

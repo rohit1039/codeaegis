@@ -1,16 +1,15 @@
 package com.codeaegis.backend.security;
 
 import com.codeaegis.backend.entity.User;
+import java.util.Collection;
+import java.util.Map;
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.jspecify.annotations.NonNull;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.oauth2.core.user.OAuth2User;
-
-import java.util.Collection;
-import java.util.Map;
-import java.util.UUID;
 
 @AllArgsConstructor
 @Getter

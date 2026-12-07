@@ -1,11 +1,10 @@
 package com.codeaegis.backend.service.user;
 
 import com.codeaegis.backend.entity.User;
-import org.springframework.security.oauth2.core.user.OAuth2User;
-
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import org.springframework.security.oauth2.core.user.OAuth2User;
 
 public interface UserService {
 

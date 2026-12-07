@@ -3,10 +3,9 @@ package com.codeaegis.backend.service.chat;
 import com.codeaegis.backend.dto.chat.request.ChatSessionRequest;
 import com.codeaegis.backend.dto.chat.response.ChatMessageResponse;
 import com.codeaegis.backend.dto.chat.response.ChatSessionResponse;
-import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
-
 import java.util.List;
 import java.util.UUID;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 public interface ChatService {
 

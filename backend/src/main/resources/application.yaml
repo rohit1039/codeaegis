@@ -48,3 +48,8 @@ codeaegis:
   github:
     login-url: /oauth2/authorization/github
   ui-endpoint: ${CLIENT_UI_ENDPOINT_URL}
+  trivy:
+    executable: ${TRIVY_EXECUTABLE}
+    report-directory: ./var/trivy/reports
+    parallel: 2
+    timeout: 30m

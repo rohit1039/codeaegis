@@ -1,14 +1,13 @@
 package com.codeaegis.backend.util.mapper;
 
 import com.codeaegis.backend.dto.CitationDTO;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.document.Document;
 import org.springframework.stereotype.Component;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
-
-import java.util.List;
 
 /**
  * Converts vector-store {@link Document}s into API citations and JSON for persistence.

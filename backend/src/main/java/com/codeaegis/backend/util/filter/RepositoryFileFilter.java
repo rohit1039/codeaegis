@@ -1,9 +1,8 @@
 package com.codeaegis.backend.util.filter;
 
-import org.springframework.stereotype.Component;
-
 import java.util.Locale;
 import java.util.Set;
+import org.springframework.stereotype.Component;
 
 @Component
 public class RepositoryFileFilter {

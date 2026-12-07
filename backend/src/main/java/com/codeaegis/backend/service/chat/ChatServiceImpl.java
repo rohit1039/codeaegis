@@ -3,7 +3,11 @@ package com.codeaegis.backend.service.chat;
 import com.codeaegis.backend.dto.chat.request.ChatSessionRequest;
 import com.codeaegis.backend.dto.chat.response.ChatMessageResponse;
 import com.codeaegis.backend.dto.chat.response.ChatSessionResponse;
-import com.codeaegis.backend.entity.*;
+import com.codeaegis.backend.entity.ChatMessage;
+import com.codeaegis.backend.entity.ChatRole;
+import com.codeaegis.backend.entity.ChatSession;
+import com.codeaegis.backend.entity.IndexStatus;
+import com.codeaegis.backend.entity.Repository;
 import com.codeaegis.backend.exception.BadRequestException;
 import com.codeaegis.backend.exception.NotFoundException;
 import com.codeaegis.backend.repository.ChatMessageRepository;
@@ -11,14 +15,15 @@ import com.codeaegis.backend.repository.ChatSessionRepository;
 import com.codeaegis.backend.service.rag.RepositoryContextRetriever;
 import com.codeaegis.backend.service.repository.RepositoryService;
 import com.codeaegis.backend.util.mapper.CitationMapper;
+import java.util.List;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
-import java.util.List;
-import java.util.UUID;
-
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class ChatServiceImpl implements ChatService {
@@ -34,13 +39,14 @@ public class ChatServiceImpl implements ChatService {
     @Transactional
     public ChatSessionResponse createSession(UUID userId, ChatSessionRequest request) {
         Repository repo = repositoryService.requireOwned(request.repositoryId(), userId);
+        log.info(repo.getIndexStatus().name());
         if (repo.getIndexStatus() != IndexStatus.READY) {
             throw new BadRequestException("Repository must be indexed before chatting");
         }
 
         String title = request.title() != null && !request.title().isBlank()
-                ? request.title()
-                : "Chat with " + repo.getFullName();
+                       ? request.title()
+                       : "Chat with " + repo.getFullName();
 
         ChatSession session = ChatSession.builder()
                                          .userId(userId)
