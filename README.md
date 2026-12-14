@@ -7,6 +7,14 @@ AI-powered code intelligence platform to chat with your codebase, understand arc
 
 <br />
 
+
+
+<br />
+
+
+
+<br />
+
 <img width="1280" height="739" alt="image" src="https://github.com/user-attachments/assets/55fea360-37ac-4106-bc00-7f7ce317a675" />
 
 <br />
